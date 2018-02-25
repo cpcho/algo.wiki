@@ -1,16 +1,33 @@
 [15. 3Sum](https://leetcode.com/problems/3sum/description/)
 
-`class Solution {
-    public void moveZeroes(int[] nums) {
-        
-        int index = 0;
-        for (int i = 0; i < nums.length; i++) {
-            if(nums[i] != 0) nums[index++] = nums[i];
-        }
-        
-        while (index < nums.length) {
-            nums[index++]= 0;
-        }
-        
-    }
-}`
+```java
+public List<List<Integer>> threeSum(int[] num){
+
+	Arrays.sum(num);
+	List<List<Integer>> res = new LinkedList<>(); //Create a Linked List
+	for(int i=0; i<num.length-2; i++){ 
+		if(i == 0 || (i > 0 && num[i] != num[i-1])) {
+			int lo = i+1;
+			int hi = num.length-1; //Highest value
+			int sum = 0 - num[i]; //0 = sum + num[i]
+			while(lo < hi){
+				if (num[lo] + num[hi] == sum){
+					res.add(Arrays.asList(num[i], num[lo], num[hi]));
+					while(lo < hi && num[lo] == num[lo+1]){
+						lo++;
+					} 
+					while(lo < hi && num[hi] == num[hi-1]){
+						hi--;
+					}
+					lo++; 
+					hi--;
+				} else if(num[lo] + num[hi] < sum){
+						lo++;
+				}
+				else hi--;
+			}
+		}
+	}
+	return res;
+}
+```
